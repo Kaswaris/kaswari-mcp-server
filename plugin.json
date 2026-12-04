@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kaswari-ag",
+  "version": "1.0.0",
+  "description": "Kaswari Ag stdio MCP for listings, layers, crop-twin simulation, and grow planning. Auth is a Bearer key with prefix kk_live_ or kk_test_.",
+  "author": {
+    "name": "Kaswari",
+    "url": "https://kaswari.ag"
+  },
+  "homepage": "https://kaswari.ag",
+  "license": "MIT",
+  "keywords": ["kaswari", "agriculture", "listings", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "skills": "./skills/",
+      "mcpServers": "./.mcp.json",
+      "interface": {
+        "displayName": "Kaswari Ag",
+        "shortDescription": "Stdio MCP. Bearer key prefix kk_live_ or kk_test_.",
+        "longDescription": "The package bin is kaswari-mcp. Set KASWARI_API_KEY to a kk_live_ or kk_test_ key before launch. https://mcp.kaswari.ag/v1 is the OpenAI chat prefix. https://mcp.kaswari.ag/mcp serves the same Kaswari catalog. This package transport is stdio. The production connector is POST https://mcp.kaswari.ag/ag, schema kaswari.mcp.ag_remote.v1. The connector URL stays POST https://mcp.kaswari.ag/ag. OAuth stays unpublished. Property Proof catalog is A$89. Public paint is US$57.85. Pro Diligence catalog is A$300/month. Public paint is US$195/month. The AppExchange listing is unshipped. Rice simulation engine is apsim_oryza_dssat_ensemble_v1. csiro_apsim_io_equivalent is false.",
+        "developerName": "Kaswari",
+        "websiteURL": "https://kaswari.ag",
+        "category": "Other",
+        "defaultPrompt": [
+          "Search listings in this region.",
+          "Run the listing IRR model for this slug.",
+          "Show the grow zone for this property."
+        ]
+      }
+    }
+  }
+}

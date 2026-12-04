@@ -1,0 +1,66 @@
+{
+  "name": "@kaswari/ag-intelligence-mcp",
+  "version": "1.0.0",
+  "description": "Kaswari Ag MCP server \u2014 farmland listings, grow intelligence, and diligence tools for AI assistants.",
+  "keywords": [
+    "mcp",
+    "salesforce",
+    "agentforce",
+    "agriculture",
+    "real-estate",
+    "agtech",
+    "australia",
+    "farming",
+    "farmland",
+    "apsim",
+    "irr"
+  ],
+  "homepage": "https://kaswari.ag",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kaswaris/kaswari-mcp-server"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "kaswari-mcp": "bin/kaswari-mcp.mjs"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md",
+    "plugin.json",
+    "mcp.json",
+    ".mcp.json",
+    "skills",
+    ".codex-plugin",
+    ".claude-plugin",
+    ".agents"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "verify:routes": "python3 scripts/verify_route_inventory.py && python3 scripts/verify_plugin_manifests.py",
+    "verify:property-crops-honesty": "python3 scripts/verify_property_crops_honesty.py",
+    "prepublishOnly": "npm run verify:public && npm run build",
+    "verify:public": "python3 scripts/verify_plugin_manifests.py"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.10.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bugs": {
+    "url": "https://github.com/Kaswaris/kaswari-mcp-server/issues"
+  }
+}
